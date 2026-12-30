@@ -1,0 +1,33 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Yu-Gi-Oh! The Duelists of the Roses",
+  "repo": "Justeeno13/dotr-recomp",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Your USA Duelists of the Roses disc image (.iso)",
+      "formats": [{ "type": "file", "extensions": ["iso"] }],
+      "check": { "iso9660": "SLUS_205.15" }
+    }
+  ],
+  "prepare": {
+    "program": ["build.cmd"],
+    "args": ["{input:game}"],
+    "label": "Building the game from your disc",
+    "timeout": 3600,
+    "done": ["{install}/build/native-dotr/ps2run.exe"]
+  },
+  "start": {
+    "program": ["build/native-dotr/ps2run.exe"],
+    "args": [
+      "{install}/games/dotr/disc/SLUS_205.15",
+      "--disc", "{input:game}",
+      "--fullscreen",
+      "--game-dir", "{install}/games/dotr",
+      "--memcard", "{install}/games/dotr/dotr.ps2"
+    ],
+    "env": { "PS2_GS_BLEND": "2" }
+  },
+  "saves": ["{install}/games/dotr/dotr.ps2"]
+}
